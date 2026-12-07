@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Corner: She'rlar, Maqolalar va Maqollar</title>
+  <meta name="description" content="Ingliz tilidagi she'rlar, maqolalar va maqollar to'plami">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">English Corner</h1>
+      <nav class="nav">
+        <a href="#poems" class="nav-link active" data-target="poems">She'rlar</a>
+        <a href="#articles" class="nav-link" data-target="articles">Maqolalar</a>
+        <a href="#proverbs" class="nav-link" data-target="proverbs">Maqollar</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h2>Ingliz tilidagi adabiyot va hikmat maskani</h2>
+      <p>Klassik she'rlar, foydali maqolalar va ingliz maqollari bir joyda.</p>
+      <input type="search" id="search" class="search" placeholder="Qidirish (sarlavha, muallif yoki matn)...">
+      <p id="count" class="count"></p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- POEMS -->
+    <section id="poems" class="section active">
+      <h2 class="section-title">She'rlar</h2>
+      <p class="hint">She'r nomini bosib, to'liq matnini oching.</p>
+      <div id="poems-local"></div>
+
+      <h3 class="subtitle">Onlayn she'rlar <small>(PoetryDB)</small></h3>
+      <div class="toolbar">
+        <button id="btn-random-poems" class="btn">Tasodifiy she'rlar</button>
+        <select id="author-select" class="select">
+          <option value="">Muallifni tanlang...</option>
+        </select>
+        <button id="btn-author" class="btn btn-outline">Shu muallifning she'rlari</button>
+      </div>
+      <p id="poems-status" class="status"></p>
+      <div id="poems-online"></div>
+      <button id="btn-more-poems" class="btn btn-outline center" hidden>Yana ko'rsatish</button>
+    </section>
+
+    <!-- ARTICLES -->
+    <section id="articles" class="section">
+      <h2 class="section-title">Maqolalar</h2>
+      <div id="articles-local"></div>
+
+      <h3 class="subtitle">Wikipedia'dan maqolalar</h3>
+      <p id="wiki-status" class="status"></p>
+      <div id="articles-wiki"></div>
+      <button id="btn-more-wiki" class="btn btn-outline center">Yana maqolalar yuklash</button>
+      <p class="attrib">Wikipedia matnlari <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a> litsenziyasi ostida.</p>
+    </section>
+
+    <!-- PROVERBS -->
+    <section id="proverbs" class="section">
+      <h2 class="section-title">Ingliz maqollari</h2>
+
+      <div class="daily">
+        <p class="daily-label">Bugungi maqol</p>
+        <p id="daily-text" class="daily-text"></p>
+        <p id="daily-uz" class="daily-uz"></p>
+        <button id="btn-random-proverb" class="btn">Boshqa maqol</button>
+      </div>
+
+      <div id="chips" class="chips"></div>
+      <div id="proverbs-grid" class="proverbs-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 English Corner. She'rlar: ommaviy domen. Onlayn manbalar: PoetryDB, Wikipedia.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

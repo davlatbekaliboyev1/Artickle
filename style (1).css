@@ -1,0 +1,103 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #2c3e50;
+  --accent: #e67e22;
+  --accent-dark: #cf6d12;
+  --bg: #f7f5f0;
+  --card: #ffffff;
+  --text: #2d2d2d;
+  --muted: #7a7a7a;
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.container { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.site-header { background: var(--primary); color: #fff; padding: 16px 0; position: sticky; top: 0; z-index: 100; }
+.site-header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.logo { font-size: 1.5rem; letter-spacing: 1px; }
+.nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav-link { color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 20px; transition: background .2s; }
+.nav-link:hover, .nav-link.active { background: var(--accent); }
+
+/* Hero */
+.hero { text-align: center; padding: 44px 0 20px; }
+.hero h2 { font-size: 1.8rem; color: var(--primary); margin-bottom: 8px; }
+.hero p { color: var(--muted); margin-bottom: 18px; }
+.search { width: 100%; max-width: 420px; padding: 12px 16px; border: 1px solid #ccc; border-radius: 25px; font-size: 1rem; font-family: inherit; outline: none; }
+.search:focus { border-color: var(--accent); }
+.count { margin: 10px 0 0 !important; font-size: .9rem; }
+
+/* Sections */
+.section { display: none; padding-bottom: 40px; }
+.section.active { display: block; }
+.section-title { font-size: 1.6rem; color: var(--primary); margin: 20px 0 12px; padding-bottom: 8px; border-bottom: 3px solid var(--accent); display: inline-block; }
+.subtitle { font-size: 1.3rem; color: var(--primary); margin: 36px 0 14px; }
+.subtitle small { color: var(--muted); font-weight: normal; font-size: .9rem; }
+.hint { color: var(--muted); font-size: .95rem; margin-bottom: 14px; }
+
+/* Cards */
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 28px; margin-bottom: 20px; }
+.card h3 { color: var(--primary); font-size: 1.25rem; margin-bottom: 4px; }
+.meta { color: var(--muted); font-style: italic; font-size: .95rem; margin-bottom: 12px; }
+.article-body p, .card > p { margin-bottom: 10px; }
+.note { font-size: .95rem; color: #555; margin-top: 10px; }
+.readmore { color: var(--accent-dark); text-decoration: none; font-weight: bold; }
+.readmore:hover { text-decoration: underline; }
+
+/* Poems (collapsible) */
+details > summary { cursor: pointer; list-style: none; padding: 2px 0; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▸ "; color: var(--accent); }
+details[open] > summary::before { content: "▾ "; }
+.poem-title { font-size: 1.2rem; font-weight: bold; color: var(--primary); }
+.meta-inline { color: var(--muted); font-style: italic; font-size: .95rem; }
+.poem { white-space: pre-line; font-style: italic; margin: 14px 0; padding: 16px 20px; background: #fbf8f1; border-left: 4px solid var(--accent); border-radius: 6px; }
+
+/* Toolbar & buttons */
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.btn { background: var(--accent); color: #fff; border: 2px solid var(--accent); border-radius: 22px; padding: 9px 18px; font-family: inherit; font-size: .95rem; cursor: pointer; transition: background .2s; }
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-outline { background: transparent; color: var(--accent-dark); }
+.btn-outline:hover { color: #fff; }
+.btn.center { display: block; margin: 10px auto 0; }
+.btn[hidden] { display: none; }
+.select { padding: 9px 14px; border: 1px solid #ccc; border-radius: 22px; font-family: inherit; font-size: .95rem; background: #fff; }
+.status { color: var(--muted); font-size: .95rem; margin: 6px 0 14px; min-height: 1.2em; }
+.attrib { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 16px; }
+.attrib a { color: var(--muted); }
+
+/* Proverbs */
+.daily { background: var(--primary); color: #fff; border-radius: var(--radius); padding: 24px 28px; text-align: center; margin: 10px 0 22px; }
+.daily-label { text-transform: uppercase; letter-spacing: 2px; font-size: .8rem; color: #f5b041; }
+.daily-text { font-size: 1.4rem; font-style: italic; margin: 8px 0 4px; }
+.daily-uz { color: #d5dbe0; margin-bottom: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.chip { background: #fff; border: 1px solid #ccc; border-radius: 18px; padding: 6px 14px; font-family: inherit; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.proverbs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.proverb { margin-bottom: 0; border-top: 4px solid var(--accent); position: relative; }
+.proverb-text { font-size: 1.05rem; font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+.proverb-meta { color: #555; font-size: .95rem; margin-bottom: 10px; }
+.tag { display: inline-block; font-size: .75rem; background: #f3e5d0; color: #8a4b08; padding: 2px 10px; border-radius: 10px; }
+
+.hidden { display: none !important; }
+
+/* Footer */
+.site-footer { background: var(--primary); color: #ddd; text-align: center; padding: 20px; font-size: .9rem; }
+
+@media (max-width: 600px) {
+  .card { padding: 18px; }
+  .hero h2 { font-size: 1.4rem; }
+  .daily-text { font-size: 1.15rem; }
+}
